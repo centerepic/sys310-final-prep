@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SYS310 final: case prep</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@300;400;600;700&display=swap" rel="stylesheet">
+<style>
+/*
+VOICE: calm night-before coach; short, exact, exam-useful.
+IDEA: a pocket field manual — numbered drills, answer shape on a card.
+PICTURE: the L6 pipeline strip with L7/L8/queues pinned to where they live, above a three-block study clock.
+COLOUR and TYPE: Atlas plate — deep sea ground, sky for structure, signal pink for "say this in the exam"; Hanken Grotesk.
+LAYOUT: one column ≤760px for phone reading; sticky section links; details for answers and flashcards.
+*/
+:root{color-scheme:dark;--bg:#0a2540;--bg2:#0f2f52;--line:#24507d;--ink:#f3f8fc;--dim:#a9c4dc;--sky:#8fd3ff;--pink:#ff5c8a}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+html{scroll-padding-top:64px}
+.wrap{max-width:760px;margin:0 auto;padding:0 max(4vw,16px)}
+header{padding:36px 0 8px}
+h1{font-weight:300;font-size:clamp(32px,6vw,48px);line-height:1.05;margin:0 0 12px;text-wrap:balance}
+h2{font-weight:600;font-size:26px;line-height:1.15;margin:44px 0 10px;text-wrap:balance}
+h3{font-weight:600;font-size:18px;margin:26px 0 6px;color:var(--sky)}
+p{margin:8px 0}
+.lede{color:var(--dim);font-size:17px;max-width:62ch}
+.nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line);display:flex;gap:6px;overflow-x:auto;padding:8px max(4vw,16px)}
+.nav a{flex:none;color:var(--ink);text-decoration:none;padding:9px 13px;border-radius:999px;border:1px solid var(--line);font-size:14px;min-height:40px}
+.nav a:focus-visible,summary:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.pipe{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:22px 0 6px}
+.pipe div{background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:10px 8px;font-size:14px;line-height:1.3}
+.pipe b{display:block;color:var(--sky);font-size:15px}
+.pipe .on{border-color:var(--sky)}
+.pins{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;font-size:13px;color:var(--dim)}
+.pins span{padding:4px 2px;border-top:2px solid var(--pink)}
+.clock{display:flex;gap:6px;margin:26px 0 8px}
+.clock a{flex:var(--w);background:var(--bg2);border:1px solid var(--line);border-radius:10px;padding:12px;color:var(--ink);text-decoration:none}
+.clock b{display:block;font-size:17px}.clock small{color:var(--dim);font-size:13.5px;display:block;line-height:1.35}
+.card{background:var(--bg2);border:1px solid var(--line);border-radius:12px;padding:16px 18px;margin:14px 0}
+.say{border-color:var(--pink)}
+.say h3{color:var(--pink);margin-top:0}
+ol,ul{padding-left:22px;margin:8px 0}li{margin:5px 0}
+.k{color:var(--pink);font-weight:600}
+.s{color:var(--sky);font-weight:600}
+table{width:100%;border-collapse:collapse;font-size:15px;margin:10px 0}
+th,td{text-align:left;padding:8px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th{color:var(--dim);font-weight:600;font-size:13.5px}
+details{background:var(--bg2);border:1px solid var(--line);border-radius:10px;margin:10px 0}
+summary{cursor:pointer;padding:13px 16px;min-height:44px;font-weight:600;list-style:none}
+summary::-webkit-details-marker{display:none}
+summary::after{content:" +";color:var(--sky)}
+details[open] summary::after{content:" −"}
+details>div{padding:0 16px 14px;border-top:1px solid var(--line)}
+.fc summary{font-weight:400}
+.fc details>div{color:var(--sky)}
+.case{border-left:3px solid var(--sky);padding-left:14px;margin:12px 0}
+.note{font-size:14px;color:var(--dim)}
+footer{padding:40px 0 60px;font-size:14px;color:var(--dim)}
+@media(max-width:600px){.pipe,.pins{grid-template-columns:repeat(5,minmax(0,1fr))}.pipe div{font-size:12.5px;padding:8px 5px}.pipe b{font-size:13px}.pins{font-size:12px}.clock{flex-direction:column}table{font-size:13.5px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;color:var(--dim)}}
+@media(prefers-reduced-motion:no-preference){details[open]>div{animation:in .18s ease-out}@keyframes in{from{opacity:0;transform:translateY(-4px)}}}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<nav class="nav" aria-label="Sections">
+<a href="#shape">Answer shape</a><a href="#l6">L6</a><a href="#l7">L7</a><a href="#l8">L8</a><a href="#queues">Event queues</a><a href="#cases">Practice cases</a><a href="#cards">Flashcards</a>
+</nav>
+<div class="wrap">
+<header>
+<h1>The cases test judgement, not recall</h1>
+<p class="lede">Memorise a small toolkit, then use it on the scenario and defend a choice. Every lecture answer slide says the same thing: <em>“the justification earns the marks, not the style”</em> and <em>“there’s no single right answer.”</em></p>
+<div class="pipe" aria-label="Lecture 6 pipeline">
+<div><b>Gather</b>needs</div><div class="on"><b>Translate</b>-ilities + numbers</div><div class="on"><b>Decompose</b>find, group, size, validate</div><div class="on"><b>Decide</b>tactics, style, ADR</div><div class="on"><b>Iterate</b>fitness, evolve</div>
+</div>
+<div class="pins"><span>SYS210</span><span>L6</span><span>L6 + L7 + Lab 5</span><span>L6 ADR · L8 choose</span><span>L8 validate, evolve</span></div>
+<p class="note">Event queues (L4, Lab 3) cut across this: they’re the arrows between your components.</p>
+<div class="clock">
+<a href="#shape" style="--w:3"><b>Tonight · 30–40 min</b><small>Learn the answer shape, then read L6, L7, L8 and event queues once. Stop there and sleep.</small></a>
+<a href="#cases" style="--w:4"><b>Morning · 60 min</b><small>Write out 3 practice cases on paper, 15 min each, then check them against the model answers.</small></a>
+<a href="#cards" style="--w:3"><b>Commute · phone</b><small>Flashcards, plus a final read of the answer shape.</small></a>
+</div>
+</header>
+
+<h2 id="shape">The answer shape for any case</h2>
+<div class="card say">
+<h3>Five moves, in this order</h3>
+<ol>
+<li><span class="k">Translate.</span> Turn the scenario’s words into 2–3 named -ilities, and give each one a number: <em>metric + threshold + conditions</em>. For example, “p95 checkout &lt; 1 s at 5,000 users.”</li>
+<li><span class="k">Decide.</span> Make the call: the component list, sync or async, KEEP/SPLIT/MERGE, or the style or hybrid.</li>
+<li><span class="k">Justify with the scenario’s facts.</span> Cite shared data and change, lifecycle, consistency, load, team size, deadline.</li>
+<li><span class="k">Name the trade-off.</span> One + and one −. The lectures say: <em>“‘No downsides’ means you haven’t looked.”</em> Also name the option you rejected and why. <em>“One option isn’t a decision.”</em></li>
+<li><span class="k">Verify.</span> One fitness function or compliance check: what’s measured, where it runs, the pass/fail line.</li>
+</ol>
+<p class="note">Spending one sentence on each move already earns most of the marks. Draw a diagram if the question asks for one: a sequence diagram (solid arrow = sync, dashed = async) or a state machine.</p>
+</div>
+
+<h2 id="l6">L6: from user needs to components</h2>
+<h3>Five levels. Don’t mix them up.</h3>
+<p>User need → <b>system requirement</b> (the only testable one) → characteristic → tactic → technology.<br>Example: “search should feel fast” → “search &lt; 2 s at 2,000 users” → performance → caching → Redis. Writing “use Redis” as a requirement skips the reasoning.</p>
+<h3>Translate: their words → -ilities</h3>
+<table class="stack"><thead><tr><th>They say</th><th>Concern</th><th>Characteristics</th></tr></thead><tbody>
+<tr><td>“Must not go down at rush hour”</td><td>User satisfaction</td><td>Availability, scalability, fault tolerance</td></tr>
+<tr><td>“Should feel instant”</td><td>User satisfaction</td><td>Performance</td></tr>
+<tr><td>“Live before the holidays”</td><td>Time to market</td><td>Agility, deployability, testability, modifiability</td></tr>
+<tr><td>“Card details can’t leak”</td><td>Trust, compliance</td><td>Security, privacy</td></tr>
+<tr><td>“Connect the company we bought”</td><td>Competitive advantage (M&amp;A)</td><td>Interoperability, modifiability</td></tr>
+</tbody></table>
+<p>Commonly confused pairs: <b>performance</b> is fast for one user, <b>scalability</b> is fast for 2,000. <b>Availability</b> means it’s up, <b>reliability</b> means it gives correct results. <b>Fault tolerance</b> means surviving a failure, <b>resilience</b> means bouncing back from one.</p>
+<p><b>Explicit vs implicit:</b> “10,000 students register in week 1” suggests a hypothesis: most arrive in the first hour. Check it against logs before building for it.</p>
+
+<h3>Decompose: four moves</h3>
+<ol>
+<li><span class="s">Find</span> responsibilities with the three lenses. <b>Actor/Action</b> asks who does what. <b>Event</b> asks what happens; name events in the past tense, like OrderPlaced. <b>Workflow</b> asks what the stages are, start to end. When several lenses point to the same boundary, that’s stronger evidence for it.</li>
+<li><span class="s">Group</span> by <b>data and change</b>, not by actor. Grouping by actor means every service writes order data, so you end up with a shared table. <b>Roles like editor and viewer are permission rules, not boundaries.</b></li>
+<li><span class="s">Size</span> the groups. Split when parts <b>change, scale or fail</b> at different rates, or belong to different teams. Too coarse gives you a “god service.” Too fine gives you a distributed monolith full of network chatter.</li>
+<li><span class="s">Validate</span> two ways. The <b>boundary test</b>: one job (describable without “and”), it alone writes its data, a typical change stays local, and its contract is thin. <b>Story ownership</b>: exactly one owner per story and a short list of collaborators.</li>
+</ol>
+<p>If a story fails a check, go back a move. <b>No owner</b> → back to Find, because a component is missing. <b>Two owners</b> → back to Group, because the wall is in the wrong place. <b>A long collaborator list</b> → back to Size or Group.</p>
+<p><b>Logical boundary</b> (dashed): a module inside one deployable, cheap to move. <b>Physical boundary</b> (solid): its own process and database, so every crossing is a network call. Draw logical boundaries first, and make one physical only when a characteristic demands it.</p>
+
+<h3>Decide: tactics come with trade-offs</h3>
+<table class="stack"><thead><tr><th>-ility</th><th>Tactics</th><th>Cost</th></tr></thead><tbody>
+<tr><td>Performance</td><td>Caching, indexing, load balancing</td><td>Stale data, cache invalidation</td></tr>
+<tr><td>Availability</td><td>Redundancy, failover, multi-zone</td><td>Infrastructure, cost, ops</td></tr>
+<tr><td>Security</td><td>Encryption, RBAC, audit logs</td><td>Key management, latency</td></tr>
+<tr><td>Scalability</td><td>Stateless services, scale-out, queues</td><td>Eventual consistency</td></tr>
+</tbody></table>
+<p><b>ADR sections:</b> Title · Status (Proposed, Accepted, Superseded) · Context (forces, constraints, options) · Decision (what you chose, and why you rejected the others) · Consequences (+ and −) · Compliance (a measurable check) · Notes (when to revisit).</p>
+<p><b>Iterate:</b> when new evidence arrives, write a new ADR that <em>supersedes</em> the old one. Renovate; don’t knock the house down.</p>
+
+<h2 id="l7">L7: from events to components</h2>
+<div class="card">
+<p><b>Between components</b> you draw a <b>sequence diagram</b>, which shows what a component exchanges. <b>Within a component</b> you draw a <b>state machine</b>, which shows what it owns.</p>
+</div>
+<h3>Sync or async: the decision in the arrows</h3>
+<table class="stack"><thead><tr><th></th><th>Sync (solid arrow)</th><th>Async (dashed, via queue)</th></tr></thead><tbody>
+<tr><td>Behaviour</td><td>Caller waits</td><td>Fire and forget</td></tr>
+<tr><td>+</td><td>Simple, immediate answer</td><td>Decoupled, buffers spikes, survives outages</td></tr>
+<tr><td>−</td><td>Tight coupling, one slow service stalls the chain</td><td>Eventual consistency, harder to trace</td></tr>
+<tr><td>-ility</td><td>Responsiveness, availability coupling</td><td>Scalability, fault tolerance, elasticity</td></tr>
+</tbody></table>
+<p>The classic answer: <b>make card authorisation sync</b>, because you need the answer before you can continue. Make everything after it async, so a slow station never blocks the customer.</p>
+<h3>State machine = business rules</h3>
+<ul>
+<li><b>State</b> → a status field you persist. <b>Transition</b> (triggered by an event) → a business rule. <b>Guard</b> → a condition on a transition.</li>
+<li><b>Transitions you don’t draw are forbidden</b> and have to be rejected in code. For example, New → Preparing without passing through Paid, or Used → Redeemed.</li>
+<li><b>Red paths</b> (declined, wrong order, cancelled) are where fault tolerance lives.</li>
+<li><b>Atomic transition</b> = the consistency boundary. Example: “Redeem” must mark the reward Redeemed <em>and</em> apply the discount, or do neither. That’s why the logic stays in one component.</li>
+</ul>
+<div class="card say"><h3>The component contract (six rows)</h3>
+<p><b>Reads</b> (incoming arrows) · <b>Writes</b> (outgoing arrows) · <b>States</b> (3–7) · <b>Rules</b> (legal and forbidden transitions) · <b>Failures</b> (the red paths) · <b>Consistency boundary</b> (what must all succeed or all fail).<br>Check: every Write is fired by a transition. If a transition fires nothing, ask who else needed to know.<br>Slogan: <em>one lifecycle = one consistency boundary = right-sized.</em></p></div>
+<h3>Lab 5: KEEP, SPLIT or MERGE</h3>
+<p>The <b>3-Question Test</b> asks whether two functions have different <b>actors</b>, different <b>timing/events</b>, or different <b>change drivers</b>. Two or more YES answers is a SPLIT signal. Then check the L7 evidence: if they share <b>one lifecycle</b> or <b>one consistency group</b>, that argues for keeping them together. When the two disagree, argue from “one lifecycle = one consistency boundary” and <b>say what would break</b> if you split them.</p>
+
+<h2 id="l8">L8: choose, validate, evolve</h2>
+<h3>Choose</h3>
+<p>There’s no best style, only the <b>least-worst set of trade-offs</b>. Rule of thumb: if your top characteristic is elastic scale, lean distributed or event-driven. If it’s speed and consistency now, lean modular monolith. Record the choice in an ADR.</p>
+<table class="stack"><thead><tr><th></th><th>Monolith / modular</th><th>Distributed</th></tr></thead><tbody>
+<tr><td>Buys</td><td>Simplicity, strong consistency, speed now</td><td>Independent scale and deploy, fault isolation</td></tr>
+<tr><td>Costs</td><td>Unwieldy as it grows; scales as one lump</td><td>Network, data consistency, ops complexity</td></tr>
+</tbody></table>
+<p>Decision criteria to cite: domain, characteristics, data, business drivers, <b>team skills</b>, tech landscape, org strategy, trade-offs, trends, feedback.</p>
+<p><b>Bounded context:</b> one word with two meanings means two components. For example, “Customer” in Orders has an address and payment method, while “Customer” in Marketing has segments and email preferences. Forcing one shared model is how you get a Big Ball of Mud.</p>
+<h3>Validate: fitness functions</h3>
+<p>Architectures decay: <b>vitality</b> asks whether the design is still viable, and <b>structural decay</b> erodes it a little with every change. A fitness function takes a characteristic, sets a measurable threshold, automates the check, and fails the build loudly.</p>
+<table class="stack"><thead><tr><th>Measure</th><th>Where</th><th>Pass</th></tr></thead><tbody>
+<tr><td>Checkout latency</td><td>Load test in CI pipeline</td><td>p95 &lt; 200 ms</td></tr>
+<tr><td>Module dependency loops</td><td>Static scan, CI build</td><td>Zero cycles</td></tr>
+<tr><td>UI calls DB directly</td><td>Rule check, CI build</td><td>Zero violations</td></tr>
+<tr><td>Seats sold twice</td><td>Nightly report</td><td>Zero</td></tr>
+<tr><td>Tracking lag</td><td>Runtime monitor</td><td>&lt; 5 s</td></tr>
+</tbody></table>
+<p>Fitness functions handle what can be measured. Code reviews, ADR consequences and stakeholder trade-offs cover the rest.</p>
+<h3>Evolve: deliberate hybrids</h3>
+<ul>
+<li><b>Add the right pattern to the part that hurts. Don’t redesign the whole system.</b></li>
+<li>Event-driven is the universal glue. It works with microservices, with a layered base, or with a legacy monolith that publishes events.</li>
+<li><b>Strangler pattern:</b> monolith → microservices means you replace pieces one by one behind a routing layer. You don’t combine them.</li>
+<li>Hybrids bring benefits (fewer bottlenecks, back-pressure, independent scale, responsiveness) and costs (complexity, harder testing, ops overhead, less control over the flow).</li>
+</ul>
+
+<h2 id="queues">Event queues (L4 + Lab 3)</h2>
+<div class="card say"><h3>Two separate questions</h3>
+<p><b>Does the sender wait?</b> If yes it’s sync; if no it’s async. This is a question about <em>each arrow</em>.<br><b>Who decides what happens next?</b> One coordinator means <b>orchestration</b>. Everyone reacting on their own means <b>choreography</b>.</p></div>
+<table class="stack"><thead><tr><th>Wiring</th><th>Sync/async</th><th>Coordinator</th></tr></thead><tbody>
+<tr><td>Microservices calling each other</td><td>Sync</td><td>Orchestration (OrderService)</td></tr>
+<tr><td>EDA broker topology</td><td>Async</td><td>Choreography: no one owns the flow</td></tr>
+<tr><td>EDA mediator topology</td><td>Async</td><td>Orchestration: the mediator sends commands via queues and tracks state like WAITING_FOR_PAYMENT</td></tr>
+</tbody></table>
+<p><b>Event</b> = a fact, in the past tense (PaymentFailed). <b>Command</b> = a request (ChargeCard). Broker topology: easy to add a reaction, but the flow is implicit and hard to debug. Mediator: the whole flow is visible in one place, but the mediator has to know every step.</p>
+<h3>Facts the exercises keep coming back to</h3>
+<ul>
+<li><b>Sync chain latency adds up:</b> 100 + 300 + 200 ms = ~600 ms, and one outage stops every checkout.</li>
+<li><b>No ACID across services</b>, because each service owns its database. Use a <b>saga</b>: when a step fails, run compensating actions in <em>reverse order</em> (refund the card, then release the stock). These are new business actions, not a rollback.</li>
+<li><b>With EDA, the customer sees PENDING immediately</b>, then CONFIRMED a moment later. That’s eventual consistency.</li>
+<li><b>If a consumer is down</b>, its messages wait in a durable queue. They arrive late but aren’t lost, and nothing else stops.</li>
+<li><b>Adding a feature</b> (e.g. Loyalty): subscribe to PaymentSucceeded. No existing code changes. A step that must block the flow, like a fraud check, has to go into the chain instead.</li>
+<li><b>“Stuck PENDING” is hard to debug:</b> you have to trace the order across services. Fixes: a correlation ID plus tracing, or a mediator for critical flows.</li>
+<li><b>Who subscribes to PaymentFailed?</b> Inventory, to release the stock, and Order, to cancel.</li>
+</ul>
+<h3>Lab 3: the coffee-shop bug</h3>
+<p>Inventory subscribed to <b>ORDER_PLACED</b>, so stock was used up even when payment failed. ORDER_PLACED only means someone <em>asked</em> for a drink. The fix is to subscribe to <b>PAYMENT_SUCCESS</b>, the fact that actually justifies using stock. It’s a subscription change, not new logic.</p>
+<p>Other Lab 3 points: the bus is FIFO and breadth-first. Publishing doesn’t run any handlers. Handlers run in the order they subscribed. Events with no subscribers still appear in the history. Coupling moves from method calls to <b>event names and payloads</b>. The in-memory bus doesn’t isolate handlers from each other, so one crash stops the whole queue; real brokers do isolate them.</p>
+
+<h2 id="cases">Practice cases (morning, on paper)</h2>
+<p class="lede">Give yourself 15 minutes per case and write full answers before you open the model answer. These scenarios are made up for practice in the style of the lecture exercises. They are not the real exam cases.</p>
+
+<h3>Case 1 · Campus bike-share (L6)</h3>
+<div class="case"><p>A college is launching a bike-share app. Students unlock bikes at docks, ride, and return them to any dock. Payment is charged per ride. Maintenance staff flag broken bikes. The stakeholders say: <em>“It has to work at 8:50 a.m. when everyone’s late for class.”</em> <em>“We need it live for September — 4 developers, 12 weeks.”</em> <em>“Student card numbers must be protected.”</em></p>
+<p><b>Answer:</b> (a) Translate each quote into a concern, the characteristics it implies, and one measurable requirement. (b) Use two lenses to find responsibilities, then give a v1 component list grouped by data. (c) Pick a story with one owner and its collaborators. (d) Write a 5-line ADR for one decision.</p></div>
+<details><summary>Model answer</summary><div>
+<p><b>(a)</b> 8:50 a.m. → user satisfaction → availability, scalability, performance → “unlock &lt; 2 s p95 at 10× normal load, 8:30–9:00.” September → time to market → deployability, testability → “live by Sept 1, and any service releases without a full redeploy.” Card numbers → trust → security, privacy → “encrypted at rest and in transit, 100% of access logged.”</p>
+<p><b>(b)</b> Actor lens: Student (find, unlock, return, pay), Staff (flag, repair). Event lens: BikeUnlocked → RideEnded → RideCharged → BikeFlagged. Group by data: <b>Fleet/Dock</b> (bikes and dock status), <b>Ride</b> (ride lifecycle), <b>Payment</b> (charges and cards), <b>Maintenance</b> (repair tickets), <b>Notification</b>. Don’t make a “Student service” and a “Staff service”: those are roles, not boundaries.</p>
+<p><b>(c)</b> “End my ride”: the owner is Ride. Collaborators are Fleet (dock slot), and Payment and Notification, which hear RideEnded. That’s a short list, so it passes.</p>
+<p><b>(d)</b> ADR-001: Payment by an external card processor (Accepted). Context: 12 weeks, 4 developers, card data must be protected. Options: A, build our own card storage; B, use a processor; C, campus-account billing only. Decision: B. We reject A because it brings too much security risk and work, and C because it excludes visitors. Consequences: + fast, and card data never touches our system; − per-transaction fees and dependence on the vendor. Compliance: zero card numbers in our database (a nightly scan).</p>
+</div></details>
+
+<h3>Case 2 · The ride, as events (L7 + queues)</h3>
+<div class="case"><p>Same system. When a student taps Unlock: Ride must confirm the student’s card is valid before the bike unlocks. After the ride ends, the charge, the receipt email and the loyalty points shouldn’t hold the student up. If the charge fails, the student is flagged and can’t unlock again until they pay.</p>
+<p><b>Answer:</b> (a) The message flow, with each arrow labelled sync or async. (b) The Ride state machine, including at least one failure path and one forbidden move. (c) Which transition must be atomic? (d) The Ride contract: Reads, Writes, States, Rules, Failures, Consistency boundary. (e) Broker or mediator topology? Justify.</p></div>
+<details><summary>Model answer</summary><div>
+<p><b>(a)</b> App → Ride: Unlock (sync, because the student is waiting at the dock). Ride → Payment: AuthoriseCard (<b>sync</b>, because the bike can’t unlock until we know). Ride → Dock: UnlockBike (sync, or a command). Ride publishes RideEnded (<b>async</b>). Payment hears it and publishes RideCharged or ChargeFailed (async). Notification and Loyalty hear RideCharged (async).</p>
+<p><b>(b)</b> Requested → Authorised → Active → Ended → Charged. Failures: Requested → Rejected (card declined); Ended → PaymentFailed (charge failed), which sets the student’s Blocked flag. Forbidden: Requested → Active without Authorised; Charged → Active.</p>
+<p><b>(c)</b> Ending a ride must record the end time, the end dock <em>and</em> release the bike to that dock together, or none of them. Otherwise a bike could show as both in use and docked.</p>
+<p><b>(d)</b> Reads: Unlock, AuthoriseCard result, ChargeFailed. Writes: RideStarted, RideEnded. States: as in (b). Rules: no ride without authorisation, one active ride per student, blocked students can’t unlock. Failures: declined card, charge failed after the ride. Consistency boundary: ending the ride (c).</p>
+<p><b>(e)</b> For the after-ride work, use <b>broker topology (choreography)</b>: Notification and Loyalty just react, and we can add consumers later without touching Ride. The trade-off is that the flow is implicit, so use a correlation ID per ride. Choose a mediator instead if “charge failed → block the student → release the hold” becomes a multi-step saga that has to be visible in one place.</p>
+</div></details>
+
+<h3>Case 3 · Fix the part that hurts (L8 + queues)</h3>
+<div class="case"><p>A ticket-resale site is a layered monolith with a 5-person team. Every Friday at noon, a popular drop brings 40× traffic for 15 minutes and the whole site slows down, including account pages. Two buyers have been sold the same ticket. Marketing also wants to send a “you’ve got tickets!” email and award points, without slowing checkout.</p>
+<p><b>Answer:</b> (a) Rank 3 characteristics, noting which ones conflict. (b) Propose a hybrid using the mixology idea: what you add, and where. (c) Explain how the email and points are added. (d) Write two fitness functions. (e) State the trade-off you accept.</p></div>
+<details><summary>Model answer</summary><div>
+<p><b>(a)</b> 1. Data integrity: no double-selling. 2. Elasticity: survive 40×. 3. Modifiability or time to market with 5 developers. Integrity pulls toward one database and a monolith; elasticity pulls toward distributed.</p>
+<p><b>(b)</b> Keep the layered monolith. Put a <b>queue in front of ticket reservation</b>, so requests are buffered and processed in order and the seat check commits in one database transaction. Optionally, pull Reservation out as its own service that scales separately. Don’t rewrite the whole system for a 15-minute spike.</p>
+<p><b>(c)</b> Checkout publishes <b>TicketPurchased</b>. Notification and Loyalty subscribe (async, broker topology). Checkout doesn’t wait for them, and if email is down the messages wait in the queue: late, not lost. No existing code changes.</p>
+<p><b>(d)</b> Tickets sold more than once: a nightly report, which must be zero. Account page p95 &lt; 1 s under 40× simulated load: a load test before each drop.</p>
+<p><b>(e)</b> Buyers see “processing” for a few seconds (eventual consistency), and we take on a broker to run and monitor. In return the spike no longer takes down the rest of the site. Record this in an ADR, and revisit if drops get bigger.</p>
+</div></details>
+
+<h2 id="cards">Flashcards (commute)</h2>
+<p class="note">Tap a card to reveal the answer.</p>
+<div class="fc" id="fc"></div>
+
+<footer>Built from the SYS310 Lecture 4, 6, 7 and 8 slides, the Lab 3 and Lab 5 explainers, and the Dec 10 “Final Exam Format” announcement. Practice cases are original and only for practice. Good luck.</footer>
+</div>
+<script>
+{
+const cards=[
+["What makes a requirement testable?","Metric + threshold + conditions. E.g. p95 search < 2 s at 2,000 concurrent users."],
+["Need → ? → ? → ? → ?","Need → system requirement → characteristic → tactic → technology. Only the requirement is testable; tech goes in an ADR."],
+["“Launch before the holidays” implies which -ilities?","Time to market → agility, deployability, testability, modifiability."],
+["The three lenses?","Actor/Action (who does what), Event (what happens, past tense), Workflow (stages start to end)."],
+["The four decompose moves?","Find → Group → Size → Validate."],
+["Group by what?","Data and change, not by actor. Roles are permission rules, not boundaries."],
+["When should you split a component?","When parts change, scale or fail at different rates, or belong to different teams."],
+["The 4-part boundary test?","One job (no “and”), owns its data, local change, thin contract."],
+["Story has no owner / two owners / long collaborator list?","No owner → Find (missing component). Two owners → Group (wall misplaced). Long list → Size/Group."],
+["Logical vs physical boundary?","Logical = module in one deployable, cheap to move. Physical = own process + DB, network call. Logical first."],
+["ADR sections?","Title, Status, Context, Decision, Consequences (+ Compliance, Notes). Name rejected options."],
+["Sequence vs state diagram?","Sequence = between components (what it exchanges). State machine = within a component (what it owns)."],
+["Solid vs dashed arrow (L7)?","Solid = sync call, caller waits. Dashed = async message via a queue."],
+["Which arrow must be sync in a pre-order flow?","Card authorisation: you need the answer before continuing."],
+["What is a transition you didn’t draw?","A forbidden move: a rule the component must reject (e.g. Used → Redeemed)."],
+["The six rows of a component contract?","Reads, Writes, States, Rules, Failures, Consistency boundary."],
+["The L7 slogan?","One lifecycle = one consistency boundary = right-sized."],
+["What does the 3-Question Test ask?","Different actors? Different timing/events? Different change drivers? 2+ YES = SPLIT signal."],
+["When should you keep functions together despite a SPLIT signal?","When they share one lifecycle or must succeed or fail together. Say what would break."],
+["Best architecture style?","None. The least-worst trade-offs for your top characteristics; record it in an ADR."],
+["What is a bounded context?","Same word, different meaning in two areas (Customer in Orders vs Marketing) → two components."],
+["What is a fitness function?","An automated, objective test of an -ility: characteristic → threshold → automate → fail the build."],
+["Name 3 fitness functions.","p95 latency load test in CI; zero dependency cycles (static scan); UI never calls the DB (rule check)."],
+["What is the Strangler pattern?","Replace a legacy system piece by piece behind a routing layer until the old one can be switched off."],
+["How do you evolve a hurting system?","Add the right pattern to the part that hurts (e.g. EDA on the scan stream). Don’t rewrite."],
+["What are the two questions about communication?","Does the sender wait? (sync/async). Who decides what’s next? (orchestration/choreography)."],
+["Broker vs mediator topology?","Broker = async choreography, no owner. Mediator = async orchestration, sends commands, tracks state."],
+["Event vs command?","Event = fact, past tense (PaymentFailed). Command = request (ChargeCard)."],
+["Why no single DB transaction across services?","Each owns its DB, so there’s no shared ACID. Use a saga with compensating actions."],
+["Saga: shipping fails after a charge. What do you do?","Refund the card, then release the stock: reverse order, as new business actions."],
+["What does the customer see in an EDA checkout?","PENDING immediately, CONFIRMED moments later (eventual consistency)."],
+["What happens to emails when Notification is down in EDA?","They wait in a durable queue: late, not lost. Orders still go through."],
+["How do you add Loyalty in EDA?","Subscribe to PaymentSucceeded. No existing service changes."],
+["Who should subscribe to PaymentFailed?","Inventory (release stock) and Order (cancel)."],
+["What was the Lab 3 Inventory bug, and its fix?","It consumed stock on ORDER_PLACED, even for failed payments. Fix: subscribe to PAYMENT_SUCCESS."],
+["Sync chain of 100 + 300 + 200 ms?","~600 ms plus network overhead; latencies add, and one outage stops everything."],
+["How do you debug an order stuck PENDING?","Correlation ID + tracing across services, or a mediator for critical flows."]
+];
+document.getElementById('fc').innerHTML=cards.map(([q,a])=>`<details><summary>${q}</summary><div>${a}</div></details>`).join('');
+}
+</script>
+</body>
+</html>
